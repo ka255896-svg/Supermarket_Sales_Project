@@ -1,0 +1,83 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Sales Search Results</title>
+
+   
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background-color: #f4f6f9;
+        margin: 0;
+        padding: 25px;
+        color: #333;
+    }
+
+    h1 {
+        color: #17365d;
+    }
+
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        background: white;
+        margin-top: 20px;
+    }
+
+    th {
+        background-color: #17365d;
+        color: white;
+        padding: 12px;
+    }
+
+    td {
+        padding: 10px;
+        border: 1px solid #ddd;
+    }
+
+    tr:nth-child(even) {
+        background-color: #eef2f7;
+    }
+
+    a {
+        display: inline-block;
+        margin-top: 20px;
+        color: #17365d;
+        font-weight: bold;
+        text-decoration: none;
+    }
+</style>
+ 
+</head>
+<body>
+
+    <h1>Sales Search Results</h1>
+
+    <table border="1" cellpadding="10" cellspacing="0">
+        <tr>
+            <th>Date</th>
+            <th>Store Number</th>
+            <th>Product Family</th>
+            <th>Sales</th>
+        </tr>
+
+        {% for row in results %}
+        <tr>
+            <td>{{ row[0] }}</td>
+            <td>{{ row[1] }}</td>
+            <td>{{ row[2] }}</td>
+            <td>{{ "{:,.2f}".format(row[3]) }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+
+    {% if not results %}
+        <p>No matching sales records found.</p>
+    {% endif %}
+
+    <br>
+    <a href="/">Back to Dashboard</a>
+
+</body>
+</html>

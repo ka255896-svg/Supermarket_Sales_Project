@@ -1,0 +1,9 @@
+kaggle_data/
+data/
+*.csv
+.env
+venv/
+.venv/
+__pycache__/
+*.pyc
+.vscode/
